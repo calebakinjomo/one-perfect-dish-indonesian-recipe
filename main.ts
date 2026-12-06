@@ -15,5 +15,9 @@ const RECIPE = `RAWON — East Java's Black Beef Soup, Surabaya. Serves 4.
 Ink-black and nutty, the broth tastes of woodsmoke and spice; the beef melts against crisp sprouts and salty egg.
 `;
 
+if (RECIPE.length < 1 || RECIPE.length > 1000) {
+  throw new Error(`Recipe must be 1-1000 characters, got ${RECIPE.length}`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", RECIPE, "utf8");
